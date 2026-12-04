@@ -28,7 +28,7 @@
       "type": "record",
       "record": {
         "type": "object",
-        "required": ["motivation", "target", "createdAt"],
+        "required": ["createdAt", "motivation", "target"],
         "properties": {
           "body": {
             "ref": "#body",
@@ -91,16 +91,16 @@
             "type": "string",
             "description": "W3C motivation for the annotation",
             "knownValues": [
-              "commenting",
-              "highlighting",
+              "assessing",
               "bookmarking",
-              "tagging",
+              "commenting",
               "describing",
-              "linking",
-              "replying",
               "editing",
+              "highlighting",
+              "linking",
               "questioning",
-              "assessing"
+              "replying",
+              "tagging"
             ]
           }
         }
@@ -151,11 +151,11 @@
           "type": "string",
           "description": "W3C selector type identifier",
           "knownValues": [
-            "TextQuoteSelector",
-            "TextPositionSelector",
             "CssSelector",
-            "XPathSelector",
-            "FragmentSelector"
+            "FragmentSelector",
+            "TextPositionSelector",
+            "TextQuoteSelector",
+            "XPathSelector"
           ]
         },
         "exact": {

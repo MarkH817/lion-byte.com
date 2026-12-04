@@ -6,7 +6,9 @@
     "suspicious": "error",
     "pedantic": "warn"
   },
-  "rules": {},
+  "rules": {
+    "typescript/no-import-type-side-effects": "warn"
+  },
   "env": {
     "builtin": true
   }

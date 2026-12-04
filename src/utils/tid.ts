@@ -1,5 +1,5 @@
 import { hash } from 'node:crypto'
-import { TID } from '@atproto/common-web'
+import { create as createTid } from '@atcute/tid'
 
 /**
  * Get clock ID for a given `namespace` input.
@@ -14,5 +14,5 @@ export function dateToTID(namespace: string, date: Date) {
   const clockID = getClockID(namespace)
   /** Unix timestamp in microseconds */
   const timestamp = date.getTime() * 1_000
-  return TID.fromTime(timestamp, clockID)
+  return createTid(timestamp, clockID)
 }
