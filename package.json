@@ -33,7 +33,6 @@
     "lint": "run-s -l lint:*",
     "lint:oxlint": "oxlint",
     "lint:oxfmt": "oxfmt",
-    "lint:prettier": "prettier --ignore-path .gitignore --write \"**/*.+(astro)\"",
     "lex:build": "lex-cli generate",
     "lex:pull": "lex-cli pull",
     "test": "run-p -l test:*",
@@ -73,8 +72,6 @@
     "npm-run-all2": "^9.1.0",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
-    "prettier": "^3.10.1",
-    "prettier-plugin-astro": "^1.1.2",
     "schema-dts": "^2.1.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"

@@ -1,16 +1,16 @@
 ---
+import nunito400Url from '@fontsource/nunito/files/nunito-latin-400-normal.woff2?url'
+import { getImage } from 'astro:assets'
 import profileImg from '#assets/profile.png'
 import Header from '#components/core/Header.astro'
 import LD from '#components/head/LD.astro'
 import PreloadFont from '#components/head/PreloadFont.astro'
 import AT from '#data/at.json' with { type: 'json' }
 import LION from '#data/lion.json' with { type: 'json' }
+import '#styles/global.less'
 import SITE from '#data/site.json' with { type: 'json' }
 import { AP_SOCIALS, AT_SOCIALS, OTHER_SOCIALS } from '#data/socials.ts'
-import '#styles/global.less'
 import type { ImageData } from '#types/image.ts'
-import nunito400Url from '@fontsource/nunito/files/nunito-latin-400-normal.woff2?url'
-import { getImage } from 'astro:assets'
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
 const rssUrl = new URL('rss.xml', Astro.site)

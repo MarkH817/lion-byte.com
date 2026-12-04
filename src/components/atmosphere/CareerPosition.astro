@@ -1,8 +1,8 @@
 ---
-import Conditional from '#components/ui/Conditional.astro'
 import type { CollectionEntry } from 'astro:content'
 import sanitizeHtml from 'sanitize-html'
 import { markdownToHtml } from 'satteri'
+import Conditional from '#components/ui/Conditional.astro'
 
 interface Props {
   position: CollectionEntry<'careerPositions'>

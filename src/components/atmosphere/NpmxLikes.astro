@@ -1,6 +1,6 @@
 ---
-import Badge from '#components/ui/Badge.astro'
 import { getCollection } from 'astro:content'
+import Badge from '#components/ui/Badge.astro'
 
 const likes = await getCollection('npmxLikes').then((l) => l.toReversed())
 ---

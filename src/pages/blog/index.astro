@@ -1,9 +1,9 @@
 ---
+import { getCollection } from 'astro:content'
 import PostFeed from '#components/post/PostFeed.astro'
 import AT from '#data/at.json' with { type: 'json' }
 import PAGES from '#data/pages.json' with { type: 'json' }
 import BaseLayout from '#layouts/BaseLayout.astro'
-import { getCollection } from 'astro:content'
 
 const blogPosts = await getCollection('blog')
 ---

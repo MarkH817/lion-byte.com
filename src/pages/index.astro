@@ -1,4 +1,6 @@
 ---
+import nunito700Url from '@fontsource/nunito/files/nunito-latin-700-normal.woff2?url'
+import { Image } from 'astro:assets'
 import profileImg from '#assets/profile.png'
 import BookmarkList from '#components/atmosphere/BookmarkList.astro'
 import NpmxLikes from '#components/atmosphere/NpmxLikes.astro'
@@ -8,8 +10,6 @@ import SocialLink from '#components/SocialLink.astro'
 import Region from '#components/ui/Region.astro'
 import { AP_SOCIALS, AT_SOCIALS, OTHER_SOCIALS } from '#data/socials.ts'
 import BaseLayout from '#layouts/BaseLayout.astro'
-import nunito700Url from '@fontsource/nunito/files/nunito-latin-700-normal.woff2?url'
-import { Image } from 'astro:assets'
 
 const emailUrl = new URL('mailto:mark@lion-byte.com')
 emailUrl.searchParams.append('subject', '👋 Hey Mark!')

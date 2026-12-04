@@ -1,8 +1,8 @@
 ---
-import { groupBy } from '#utils/list.ts'
-import { getCollection } from 'astro:content'
-import Bookmark from './Bookmark.astro'
 import type { HTMLAttributes } from 'astro/types'
+import { getCollection } from 'astro:content'
+import { groupBy } from '#utils/list.ts'
+import Bookmark from './Bookmark.astro'
 
 interface Props extends HTMLAttributes<'ul'> {
   limit?: number

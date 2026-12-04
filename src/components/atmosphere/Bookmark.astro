@@ -1,11 +1,11 @@
 ---
+import { Icon } from 'astro-icon/components'
+import type { HTMLAttributes } from 'astro/types'
+import type { CollectionEntry } from 'astro:content'
 import Badge from '#components/ui/Badge.astro'
 import Conditional from '#components/ui/Conditional.astro'
 import { unique, type GroupByResult } from '#utils/list.ts'
 import { pick } from '#utils/object.ts'
-import { Icon } from 'astro-icon/components'
-import type { HTMLAttributes } from 'astro/types'
-import type { CollectionEntry } from 'astro:content'
 
 interface Props extends HTMLAttributes<'article'> {
   entry: GroupByResult<string, CollectionEntry<'marginAtNotes'>>

@@ -1,4 +1,8 @@
 ---
+import nunito200Url from '@fontsource/nunito/files/nunito-latin-200-normal.woff2?url'
+import nunito700Url from '@fontsource/nunito/files/nunito-latin-700-normal.woff2?url'
+import { Image } from 'astro:assets'
+import { getCollection } from 'astro:content'
 import photo from '#assets/mark.jpg'
 import CareerPosition from '#components/atmosphere/CareerPosition.astro'
 import PreloadFont from '#components/head/PreloadFont.astro'
@@ -7,10 +11,6 @@ import Region from '#components/ui/Region.astro'
 import PAGES from '#data/pages.json' with { type: 'json' }
 import SOCIALS from '#data/socials.json' with { type: 'json' }
 import BaseLayout from '#layouts/BaseLayout.astro'
-import nunito200Url from '@fontsource/nunito/files/nunito-latin-200-normal.woff2?url'
-import nunito700Url from '@fontsource/nunito/files/nunito-latin-700-normal.woff2?url'
-import { Image } from 'astro:assets'
-import { getCollection } from 'astro:content'
 
 const positions = await getCollection('careerPositions').then((p) =>
   p.toSorted((a, b) => b.data.startedAt.localeCompare(a.data.startedAt)),
