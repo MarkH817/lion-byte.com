@@ -22,7 +22,10 @@ export const GET = (async (ctx) => {
 ## Pages
 
 ${Object.entries(PAGES)
-  .filter(([, page]) => page.description && page.description.length > 0)
+  .filter(
+    ([, page]) =>
+      typeof page.description === 'string' && page.description.length > 0,
+  )
   .map(
     ([path, page]) =>
       `- [${page.title}](${new URL(path, ctx.url.origin)}): ${page.description}`,

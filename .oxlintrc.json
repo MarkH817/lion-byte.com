@@ -1,15 +1,30 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "eslint", "vitest"],
+  "plugins": ["typescript", "unicorn", "oxc", "eslint", "vitest", "jsx-a11y"],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
+    "perf": "warn",
     "pedantic": "warn"
   },
   "rules": {
-    "typescript/no-import-type-side-effects": "warn"
+    "typescript/no-import-type-side-effects": "warn",
+    "typescript/prefer-readonly-parameter-types": "off",
+    "object-shorthand": "error"
   },
+  "overrides": [
+    {
+      "files": ["*.test.ts"],
+      "rules": { "typescript/no-unsafe-argument": "allow" }
+    }
+  ],
   "env": {
     "builtin": true
-  }
+  },
+  "settings": {
+    "jsx-a11y": {
+      "polymorphicPropName": "as"
+    }
+  },
+  "options": { "typeAware": true }
 }

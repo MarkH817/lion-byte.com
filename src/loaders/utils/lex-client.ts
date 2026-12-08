@@ -1,12 +1,9 @@
 // oxlint-disable-next-line unicorn/require-module-specifiers
 import type {} from '@atcute/atproto'
 import { Client, simpleFetchHandler } from '@atcute/client'
-import {
-  parseResourceUri,
-  type ActorIdentifier,
-  type Nsid,
-} from '@atcute/lexicons'
+import { parseResourceUri } from '@atcute/lexicons'
 import type { Records } from '@atcute/lexicons/ambient'
+import type { AtprotoDid } from '@atcute/lexicons/syntax'
 import { safeParse, type BaseSchema } from '@atcute/lexicons/validations'
 import AT from '#data/at.json' with { type: 'json' }
 // oxlint-disable-next-line unicorn/require-module-specifiers
@@ -18,19 +15,21 @@ const client = new Client({
   handler: simpleFetchHandler({ service: AT.pdsUrl }),
 })
 
-export async function listAll<
-  Collection extends keyof Records,
-  NS extends BaseSchema,
->(collection: Collection, ns: NS) {
+export async function listAll<NS extends BaseSchema>(
+  collection: keyof Records,
+  ns: NS,
+) {
   const list = []
 
   let cursor: string | undefined
 
   do {
+    // oxlint-disable-next-line no-await-in-loop
     const result = await client.get('com.atproto.repo.listRecords', {
       params: {
-        repo: AT.did as ActorIdentifier,
-        collection: collection as Nsid,
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+        repo: AT.did as AtprotoDid,
+        collection,
         limit: LIMIT,
         cursor,
       },
@@ -51,7 +50,7 @@ export async function listAll<
       }
     }
     cursor = result.data.cursor
-  } while (cursor)
+  } while (typeof cursor === 'string')
 
   return list
 }

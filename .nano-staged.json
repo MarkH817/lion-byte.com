@@ -1,5 +1,5 @@
 {
-  "*.{astro,mjs,ts}": ["oxlint", "oxfmt", "vitest related --run"],
+  "*.{astro,mjs,ts}": ["oxlint --fix", "oxfmt", "vitest related --run"],
   "*.{css,less,json,md,yaml,yml,toml}": [
     "oxfmt --no-error-on-unmatched-pattern"
   ]

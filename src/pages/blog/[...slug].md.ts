@@ -11,7 +11,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths
 
 export const GET = (({ props }) => {
-  const post = props.post as CollectionEntry<'blog'>
+  const post = props.post
   const body = `${postFrontmatter(post)}
 
 # ${post.data.title}
@@ -22,4 +22,4 @@ ${post.body ?? ''}
   return new Response(body, {
     headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
   })
-}) satisfies APIRoute
+}) satisfies APIRoute<{ post: CollectionEntry<'blog'> }>

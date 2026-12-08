@@ -22,6 +22,7 @@ export default defineConfig({
             item.priority = 0.7
             return item
           }
+          return void 0
         },
       },
       serialize: (item) => {
